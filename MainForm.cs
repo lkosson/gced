@@ -127,6 +127,12 @@ namespace GCEd
 			viewState.ConvertToOutline(viewState.SelectedOperations, form.Thickness, form.LeftFirst, form.SkipLeft, form.SkipRight, form.BothForward);
 		}
 
+		private void Optimize()
+		{
+			viewState.SaveUndoState();
+			viewState.Optimize(viewState.SelectedOperations);
+		}
+
 		private void AddNewLine(bool before)
 		{
 			viewState.SaveUndoState();
@@ -323,6 +329,7 @@ namespace GCEd
 			else if (e.KeyCode == Keys.I && e.Modifiers == Keys.Alt) ToggleSnapToItems();
 			else if (e.KeyCode == Keys.O && e.Modifiers == Keys.None) ConvertToOutline();
 			else if (e.KeyCode == Keys.P && e.Modifiers == Keys.None) canvas.StartMousePan();
+			else if (e.KeyCode == Keys.Q && e.Modifiers == Keys.None) Optimize();
 			else if (e.KeyCode == Keys.R && e.Modifiers == Keys.None) canvas.StartMouseRotate();
 			else if (e.KeyCode == Keys.S && e.Modifiers == Keys.None) canvas.StartMouseScale();
 			else if (e.KeyCode == Keys.T && e.Modifiers == Keys.None) canvas.StartMouseTranslate();
@@ -383,10 +390,12 @@ namespace GCEd
 		private void translateToolStripMenuItem_Click(object sender, EventArgs e) => canvas.StartMouseTranslate();
 		private void snapToAxesToolStripMenuItem_Click(object sender, EventArgs e) => ToggleSnapToAxes();
 		private void convertToOutlineToolStripMenuItem_Click(object sender, EventArgs e) => ConvertToOutline();
+		private void optimizeToolStripMenuItem_Click(object sender, EventArgs e) => Optimize();
 		private void rotateToolStripMenuItem_Click(object sender, EventArgs e) => canvas.StartMouseRotate();
 		private void commentUncommentLinesToolStripMenuItem_Click(object sender, EventArgs e) => ToggleComment();
 		private void zoomInToolStripMenuItem_Click(object sender, EventArgs e) => canvas.Zoom(1.5f);
 		private void zoomOutToolStripMenuItem_Click(object sender, EventArgs e) => canvas.Zoom(1 / 1.5f);
 		private void panViewToolStripMenuItem_Click(object sender, EventArgs e) => canvas.StartMousePan();
+
 	}
 }

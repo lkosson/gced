@@ -195,5 +195,11 @@ namespace GCEd
 			Mutator.ConvertToOutline(program, operations, thickness / 2, leftFirst, skipLeft, skipRight, bothForward);
 			RunProgram();
 		}
+
+		public void Optimize(IEnumerable<GOperation> operations)
+		{
+			Mutator.RemoveRedundantG0(program, operations);
+			RunProgram();
+		}
 	}
 }

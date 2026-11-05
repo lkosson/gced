@@ -67,6 +67,7 @@
 			rotateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			scaleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			convertToOutlineToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			optimizeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			viewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			showGridToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			snapToGridToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -74,6 +75,7 @@
 			snapToAxesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			showCoordinatesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			showPerformanceStatsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			panViewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			panzoomToFitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			panViewToSelectionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			zoomInToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -92,7 +94,6 @@
 			backgroundImageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			textShapeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-			panViewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
 			splitContainer.Panel1.SuspendLayout();
 			splitContainer.Panel2.SuspendLayout();
@@ -247,7 +248,7 @@
 			// 
 			// editToolStripMenuItem
 			// 
-			editToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { undoToolStripMenuItem, redoToolStripMenuItem, toolStripSeparator3, cutToolStripMenuItem, copyToolStripMenuItem, pasteToolStripMenuItem, deleteToolStripMenuItem, toolStripSeparator4, selectAllToolStripMenuItem, toolStripSeparator5, commentUncommentLinesToolStripMenuItem, toolStripSeparator9, convertToAbsoluteToolStripMenuItem, convertToRelativeToolStripMenuItem, toolStripSeparator6, moveEndpointToolStripMenuItem, moveOffsetToolStripMenuItem, translateToolStripMenuItem, rotateToolStripMenuItem, scaleToolStripMenuItem, convertToOutlineToolStripMenuItem });
+			editToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { undoToolStripMenuItem, redoToolStripMenuItem, toolStripSeparator3, cutToolStripMenuItem, copyToolStripMenuItem, pasteToolStripMenuItem, deleteToolStripMenuItem, toolStripSeparator4, selectAllToolStripMenuItem, toolStripSeparator5, commentUncommentLinesToolStripMenuItem, toolStripSeparator9, convertToAbsoluteToolStripMenuItem, convertToRelativeToolStripMenuItem, toolStripSeparator6, moveEndpointToolStripMenuItem, moveOffsetToolStripMenuItem, translateToolStripMenuItem, rotateToolStripMenuItem, scaleToolStripMenuItem, convertToOutlineToolStripMenuItem, optimizeToolStripMenuItem });
 			editToolStripMenuItem.Name = "editToolStripMenuItem";
 			editToolStripMenuItem.Size = new System.Drawing.Size(39, 20);
 			editToolStripMenuItem.Text = "Edit";
@@ -404,6 +405,14 @@
 			convertToOutlineToolStripMenuItem.Text = "Convert to outline ...";
 			convertToOutlineToolStripMenuItem.Click += convertToOutlineToolStripMenuItem_Click;
 			// 
+			// optimizeToolStripMenuItem
+			// 
+			optimizeToolStripMenuItem.Name = "optimizeToolStripMenuItem";
+			optimizeToolStripMenuItem.ShortcutKeyDisplayString = "Q";
+			optimizeToolStripMenuItem.Size = new System.Drawing.Size(244, 22);
+			optimizeToolStripMenuItem.Text = "Optimize";
+			optimizeToolStripMenuItem.Click += optimizeToolStripMenuItem_Click;
+			// 
 			// viewToolStripMenuItem
 			// 
 			viewToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { showGridToolStripMenuItem, snapToGridToolStripMenuItem, snapToItemsToolStripMenuItem, snapToAxesToolStripMenuItem, showCoordinatesToolStripMenuItem, showPerformanceStatsToolStripMenuItem, panViewToolStripMenuItem, panzoomToFitToolStripMenuItem, panViewToSelectionToolStripMenuItem, zoomInToolStripMenuItem, zoomOutToolStripMenuItem });
@@ -458,6 +467,14 @@
 			showPerformanceStatsToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
 			showPerformanceStatsToolStripMenuItem.Text = "Show performance stats";
 			showPerformanceStatsToolStripMenuItem.Click += showPerformanceStatsToolStripMenuItem_Click;
+			// 
+			// panViewToolStripMenuItem
+			// 
+			panViewToolStripMenuItem.Name = "panViewToolStripMenuItem";
+			panViewToolStripMenuItem.ShortcutKeyDisplayString = "P";
+			panViewToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
+			panViewToolStripMenuItem.Text = "Pan view";
+			panViewToolStripMenuItem.Click += panViewToolStripMenuItem_Click;
 			// 
 			// panzoomToFitToolStripMenuItem
 			// 
@@ -596,14 +613,6 @@
 			aboutToolStripMenuItem.Text = "About";
 			aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
 			// 
-			// panViewToolStripMenuItem
-			// 
-			panViewToolStripMenuItem.Name = "panViewToolStripMenuItem";
-			panViewToolStripMenuItem.ShortcutKeyDisplayString = "P";
-			panViewToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
-			panViewToolStripMenuItem.Text = "Pan view";
-			panViewToolStripMenuItem.Click += panViewToolStripMenuItem_Click;
-			// 
 			// MainForm
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -693,5 +702,6 @@
 		private System.Windows.Forms.ToolStripMenuItem zoomInToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem zoomOutToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem panViewToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem optimizeToolStripMenuItem;
 	}
 }

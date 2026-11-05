@@ -271,5 +271,29 @@ namespace GCEd
 				program.Lines.Remove(node);
 			}
 		}
+
+		public static void RemoveRedundantG0(GProgram program, IEnumerable<GOperation> operations)
+		{
+			var lnos = program.GetLNOForOperations(operations);
+			LinkedListNode<GLine>? prevG0 = null;
+			foreach (var (line, node, operation, previousInExtent, nextInExtent) in lnos)
+			{
+				if (line.Instruction != GInstruction.G0 || line.Z.HasValue || (!line.X.HasValue && !line.Y.HasValue))
+				{
+					prevG0 = null;
+					continue;
+				}
+				if (prevG0 != null && previousInExtent != null)
+				{
+					program.Lines.Remove(prevG0);
+					if (!operation.Absolute)
+					{
+						if (prevG0.Value.X.HasValue) line.X = (line.X ?? 0) + prevG0.Value.X.Value;
+						if (prevG0.Value.Y.HasValue) line.Y = (line.Y ?? 0) + prevG0.Value.Y.Value;
+					}
+				}
+				prevG0 = node;
+			}
+		}
 	}
 }
