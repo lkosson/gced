@@ -295,5 +295,43 @@ namespace GCEd
 				prevG0 = node;
 			}
 		}
+
+		public static void RemoveRedundantG1(GProgram program, IEnumerable<GOperation> operations)
+		{
+			var lnos = program.GetLNOForOperations(operations);
+			LinkedListNode<GLine>? prevG1 = null;
+			GOperation? prevOperation = null;
+			foreach (var (line, node, operation, previousInExtent, nextInExtent) in lnos)
+			{
+				if (line.Instruction != GInstruction.G1 || operation.AbsZStart != operation.AbsZEnd)
+				{
+					prevG1 = null;
+					prevOperation = null;
+					continue;
+				}
+				if (prevG1 != null && prevOperation != null && previousInExtent != null)
+				{
+					var prevDistance = Geometry.LineLength(prevOperation.AbsStart, operation.AbsEnd);
+					var curDistance = Geometry.LineLength(operation.AbsStart, operation.AbsEnd);
+					var prevAngle = Geometry.LineAngle(prevOperation.AbsStart, prevOperation.AbsEnd);
+					var newAngle = Geometry.LineAngle(operation.AbsStart, operation.AbsEnd);
+					var diffAngleDeg = Math.Abs(prevAngle - newAngle) * 180 / Math.PI;
+					if (diffAngleDeg < 1f || (prevDistance < 0.1f && curDistance < 0.1f && diffAngleDeg < 15f))
+					{
+						program.Lines.Remove(prevG1);
+						if (!operation.Absolute)
+						{
+							if (prevG1.Value.X.HasValue) line.X = (line.X ?? 0) + prevG1.Value.X.Value;
+							if (prevG1.Value.Y.HasValue) line.Y = (line.Y ?? 0) + prevG1.Value.Y.Value;
+						}
+						operation.AbsXStart = prevOperation.AbsXStart;
+						operation.AbsYStart = prevOperation.AbsYStart;
+						operation.AbsZStart = prevOperation.AbsZStart;
+					}
+				}
+				prevG1 = node;
+				prevOperation = operation;
+			}
+		}
 	}
 }
