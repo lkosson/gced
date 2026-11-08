@@ -31,6 +31,7 @@ namespace GCEd
 		public bool IsLine => Instruction == GInstruction.G0 || Instruction == GInstruction.G1;
 		public bool IsArc => Instruction == GInstruction.G2 || Instruction == GInstruction.G3;
 		public bool IsVisible => IsLine || IsArc;
+		public bool IsActive => Instruction is GInstruction.G1 or GInstruction.G2 or GInstruction.G3;
 		public bool IsEmpty => !X.HasValue && !Y.HasValue && !Z.HasValue && !I.HasValue && !J.HasValue && !K.HasValue && !F.HasValue && !S.HasValue;
 
 		public Vector2 XY { get => new Vector2((float)X.GetValueOrDefault(), (float)Y.GetValueOrDefault()); set { X = (decimal)value.X; Y = (decimal)value.Y; } }

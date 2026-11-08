@@ -91,6 +91,51 @@ namespace GCEd
 			viewState.SetSelection(selectedOperations);
 		}
 
+		private void SelectNextPrev(IEnumerable<GOperation> operations, GOperation? marker, bool selectFromCurrent)
+		{
+			var seenLast = marker == null;
+			var selectNext = seenLast;
+			GOperation? lastSeen = null;
+			foreach (var operation in operations)
+			{
+				if (seenLast)
+				{
+					if (operation.Line.IsActive)
+					{
+						lastSeen = operation;
+						if (selectNext) break;
+					}
+					else if (lastSeen != null) break;
+					else selectNext = true;
+				}
+				else if (operation == marker)
+				{
+					seenLast = true;
+					if (!operation.Line.IsActive) selectNext = true;
+				}
+			}
+			if (lastSeen == null) return;
+			if (selectFromCurrent)
+			{
+				if (marker == null) viewState.SetSelection(operations.TakeWhile(e => e != lastSeen).Append(lastSeen));
+				else viewState.SetSelection(operations.SkipWhile(e => e != marker && marker != null).TakeWhile(e => e != lastSeen).Prepend(marker).Append(lastSeen));
+			}
+			else
+			{
+				viewState.SetSelection([lastSeen]);
+			}
+		}
+
+		private void SelectNext(bool selectFromCurrent)
+		{
+			SelectNextPrev(viewState.Operations, viewState.SelectedOperations.LastOrDefault(), selectFromCurrent);
+		}
+
+		private void SelectPrev(bool selectFromCurrent)
+		{
+			SelectNextPrev(viewState.Operations.Reverse(), viewState.SelectedOperations.FirstOrDefault(), selectFromCurrent);
+		}
+
 		private void DeleteSelected()
 		{
 			viewState.SaveUndoState();
@@ -346,6 +391,10 @@ namespace GCEd
 			else if (e.KeyCode == Keys.OemQuestion && e.Modifiers == Keys.None) ToggleComment();
 			else if (e.KeyCode == Keys.Oemplus && e.Modifiers == Keys.None) canvas.Zoom(1.1f);
 			else if (e.KeyCode == Keys.OemMinus && e.Modifiers == Keys.None) canvas.Zoom(1 / 1.1f);
+			else if (e.KeyCode == Keys.PageDown && e.Modifiers == Keys.None) SelectNext(false);
+			else if (e.KeyCode == Keys.PageDown && e.Modifiers == Keys.Shift) SelectNext(true);
+			else if (e.KeyCode == Keys.PageUp && e.Modifiers == Keys.None) SelectPrev(false);
+			else if (e.KeyCode == Keys.PageUp && e.Modifiers == Keys.Shift) SelectPrev(true);
 			else { e.Handled = false; }
 
 			if (e.Handled && e.Alt) { e.SuppressKeyPress = true; }
@@ -396,6 +445,9 @@ namespace GCEd
 		private void zoomInToolStripMenuItem_Click(object sender, EventArgs e) => canvas.Zoom(1.5f);
 		private void zoomOutToolStripMenuItem_Click(object sender, EventArgs e) => canvas.Zoom(1 / 1.5f);
 		private void panViewToolStripMenuItem_Click(object sender, EventArgs e) => canvas.StartMousePan();
-
+		private void goToNextRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectNext(false);
+		private void goToPreviousRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectPrev(false);
+		private void selectToNextRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectNext(true);
+		private void selectToPreviousRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectPrev(true);
 	}
 }

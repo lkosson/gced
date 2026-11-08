@@ -54,7 +54,6 @@
 			pasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
-			selectAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
 			commentUncommentLinesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
@@ -94,6 +93,12 @@
 			backgroundImageToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			textShapeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			selectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			goToNextRapidToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			goToPreviousRapidToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			selectToNextRapidToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			selectToPreviousRapidToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			selectAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
 			splitContainer.Panel1.SuspendLayout();
 			splitContainer.Panel2.SuspendLayout();
@@ -248,7 +253,7 @@
 			// 
 			// editToolStripMenuItem
 			// 
-			editToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { undoToolStripMenuItem, redoToolStripMenuItem, toolStripSeparator3, cutToolStripMenuItem, copyToolStripMenuItem, pasteToolStripMenuItem, deleteToolStripMenuItem, toolStripSeparator4, selectAllToolStripMenuItem, toolStripSeparator5, commentUncommentLinesToolStripMenuItem, toolStripSeparator9, convertToAbsoluteToolStripMenuItem, convertToRelativeToolStripMenuItem, toolStripSeparator6, moveEndpointToolStripMenuItem, moveOffsetToolStripMenuItem, translateToolStripMenuItem, rotateToolStripMenuItem, scaleToolStripMenuItem, convertToOutlineToolStripMenuItem, optimizeToolStripMenuItem });
+			editToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { undoToolStripMenuItem, redoToolStripMenuItem, toolStripSeparator3, cutToolStripMenuItem, copyToolStripMenuItem, pasteToolStripMenuItem, deleteToolStripMenuItem, toolStripSeparator4, selectToolStripMenuItem, toolStripSeparator5, commentUncommentLinesToolStripMenuItem, toolStripSeparator9, convertToAbsoluteToolStripMenuItem, convertToRelativeToolStripMenuItem, toolStripSeparator6, moveEndpointToolStripMenuItem, moveOffsetToolStripMenuItem, translateToolStripMenuItem, rotateToolStripMenuItem, scaleToolStripMenuItem, convertToOutlineToolStripMenuItem, optimizeToolStripMenuItem });
 			editToolStripMenuItem.Name = "editToolStripMenuItem";
 			editToolStripMenuItem.Size = new System.Drawing.Size(39, 20);
 			editToolStripMenuItem.Text = "Edit";
@@ -310,14 +315,6 @@
 			// 
 			toolStripSeparator4.Name = "toolStripSeparator4";
 			toolStripSeparator4.Size = new System.Drawing.Size(241, 6);
-			// 
-			// selectAllToolStripMenuItem
-			// 
-			selectAllToolStripMenuItem.Name = "selectAllToolStripMenuItem";
-			selectAllToolStripMenuItem.ShortcutKeyDisplayString = "Ctrl+A";
-			selectAllToolStripMenuItem.Size = new System.Drawing.Size(244, 22);
-			selectAllToolStripMenuItem.Text = "Select all";
-			selectAllToolStripMenuItem.Click += selectAllToolStripMenuItem_Click;
 			// 
 			// toolStripSeparator5
 			// 
@@ -613,6 +610,53 @@
 			aboutToolStripMenuItem.Text = "About";
 			aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
 			// 
+			// selectToolStripMenuItem
+			// 
+			selectToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { selectAllToolStripMenuItem, goToNextRapidToolStripMenuItem, goToPreviousRapidToolStripMenuItem, selectToNextRapidToolStripMenuItem, selectToPreviousRapidToolStripMenuItem });
+			selectToolStripMenuItem.Name = "selectToolStripMenuItem";
+			selectToolStripMenuItem.Size = new System.Drawing.Size(244, 22);
+			selectToolStripMenuItem.Text = "Select";
+			// 
+			// goToNextRapidToolStripMenuItem
+			// 
+			goToNextRapidToolStripMenuItem.Name = "goToNextRapidToolStripMenuItem";
+			goToNextRapidToolStripMenuItem.ShortcutKeyDisplayString = "Page Down";
+			goToNextRapidToolStripMenuItem.Size = new System.Drawing.Size(280, 22);
+			goToNextRapidToolStripMenuItem.Text = "Go to next rapid";
+			goToNextRapidToolStripMenuItem.Click += goToNextRapidToolStripMenuItem_Click;
+			// 
+			// goToPreviousRapidToolStripMenuItem
+			// 
+			goToPreviousRapidToolStripMenuItem.Name = "goToPreviousRapidToolStripMenuItem";
+			goToPreviousRapidToolStripMenuItem.ShortcutKeyDisplayString = "Page Up";
+			goToPreviousRapidToolStripMenuItem.Size = new System.Drawing.Size(280, 22);
+			goToPreviousRapidToolStripMenuItem.Text = "Go to previous rapid";
+			goToPreviousRapidToolStripMenuItem.Click += goToPreviousRapidToolStripMenuItem_Click;
+			// 
+			// selectToNextRapidToolStripMenuItem
+			// 
+			selectToNextRapidToolStripMenuItem.Name = "selectToNextRapidToolStripMenuItem";
+			selectToNextRapidToolStripMenuItem.ShortcutKeyDisplayString = "Shift+Page Down";
+			selectToNextRapidToolStripMenuItem.Size = new System.Drawing.Size(280, 22);
+			selectToNextRapidToolStripMenuItem.Text = "Select to next rapid";
+			selectToNextRapidToolStripMenuItem.Click += selectToNextRapidToolStripMenuItem_Click;
+			// 
+			// selectToPreviousRapidToolStripMenuItem
+			// 
+			selectToPreviousRapidToolStripMenuItem.Name = "selectToPreviousRapidToolStripMenuItem";
+			selectToPreviousRapidToolStripMenuItem.ShortcutKeyDisplayString = "Shift+Page Up";
+			selectToPreviousRapidToolStripMenuItem.Size = new System.Drawing.Size(280, 22);
+			selectToPreviousRapidToolStripMenuItem.Text = "Select to previous rapid";
+			selectToPreviousRapidToolStripMenuItem.Click += selectToPreviousRapidToolStripMenuItem_Click;
+			// 
+			// selectAllToolStripMenuItem
+			// 
+			selectAllToolStripMenuItem.Name = "selectAllToolStripMenuItem";
+			selectAllToolStripMenuItem.ShortcutKeyDisplayString = "Ctrl+A";
+			selectAllToolStripMenuItem.Size = new System.Drawing.Size(280, 22);
+			selectAllToolStripMenuItem.Text = "Select all";
+			selectAllToolStripMenuItem.Click += selectAllToolStripMenuItem_Click;
+			// 
 			// MainForm
 			// 
 			AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -663,7 +707,6 @@
 		private System.Windows.Forms.ToolStripMenuItem pasteToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-		private System.Windows.Forms.ToolStripMenuItem selectAllToolStripMenuItem;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator5;
 		private System.Windows.Forms.ToolStripMenuItem convertToAbsoluteToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem convertToRelativeToolStripMenuItem;
@@ -703,5 +746,11 @@
 		private System.Windows.Forms.ToolStripMenuItem zoomOutToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem panViewToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem optimizeToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem selectToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem goToNextRapidToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem goToPreviousRapidToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem selectToNextRapidToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem selectToPreviousRapidToolStripMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem selectAllToolStripMenuItem;
 	}
 }
