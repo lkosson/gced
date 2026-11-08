@@ -30,6 +30,15 @@ namespace GCEd
 
 		public override void Draw(Graphics g, CanvasStyle style)
 		{
+			if (Operation.AbsXStart == Operation.AbsXEnd && Operation.AbsYStart == Operation.AbsYEnd)
+			{
+				if (Selected)
+				{
+					var size = style.PixelSize * 5f;
+					g.DrawEllipse(style.SelectedActivePen, Operation.AbsXStart - size, Operation.AbsYStart - size, size * 2, size * 2);
+				}
+				return;
+			}
 			var pen = Selected ? (Operation.Line.Instruction == GInstruction.G0 ? style.SelectedIdlePen : style.SelectedActivePen)
 				: Hovered ? (Operation.Line.Instruction == GInstruction.G0 ? style.HoveredIdlePen : style.HoveredActivePen)
 				: Operation.Line.Instruction == GInstruction.G0 ? style.IdlePen
