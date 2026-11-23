@@ -136,6 +136,21 @@ namespace GCEd
 			SelectNextPrev(viewState.Operations.Reverse(), viewState.SelectedOperations.FirstOrDefault(), selectFromCurrent);
 		}
 
+		private void SelectPath()
+		{
+			var currentSelection = viewState.SelectedOperations.ToHashSet();
+			var newSelection = new HashSet<GOperation>();
+			var selecting = false;
+			foreach (var operation in viewState.Operations.Concat(viewState.Operations.Reverse()))
+			{
+				if (currentSelection.Contains(operation)) selecting = true;
+				if (operation.Line.Instruction == GInstruction.G0) selecting = false;
+				if (selecting) newSelection.Add(operation);
+			}
+
+			viewState.SetSelection(newSelection);
+		}
+
 		private void DeleteSelected()
 		{
 			viewState.SaveUndoState();
@@ -358,6 +373,7 @@ namespace GCEd
 			else if (e.KeyCode == Keys.A && e.Modifiers == Keys.Shift) ConvertToRelative();
 			else if (e.KeyCode == Keys.A && e.Modifiers == Keys.Control) SelectAll(false);
 			else if (e.KeyCode == Keys.A && e.Modifiers == (Keys.Control | Keys.Shift)) SelectAll(true);
+			else if (e.KeyCode == Keys.A && e.Modifiers == (Keys.Control | Keys.Alt)) SelectPath();
 			else if (e.KeyCode == Keys.A && e.Modifiers == Keys.Alt) ToggleSnapToAxes();
 			else if (e.KeyCode == Keys.B && e.Modifiers == Keys.Control) AddBackground();
 			else if (e.KeyCode == Keys.C && e.Modifiers == Keys.None) ToggleCoords();
@@ -449,5 +465,6 @@ namespace GCEd
 		private void goToPreviousRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectPrev(false);
 		private void selectToNextRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectNext(true);
 		private void selectToPreviousRapidToolStripMenuItem_Click(object sender, EventArgs e) => SelectPrev(true);
+		private void extendSelectionToNextprevG0ToolStripMenuItem_Click(object sender, EventArgs e) => SelectPath();
 	}
 }
