@@ -303,7 +303,7 @@ namespace GCEd
 			GOperation? prevOperation = null;
 			foreach (var (line, node, operation, previousInExtent, nextInExtent) in lnos)
 			{
-				if (line.Instruction != GInstruction.G1 || operation.AbsZStart != operation.AbsZEnd)
+				if (line.Instruction != GInstruction.G1 || operation.AbsZStart != operation.AbsZEnd || line.S.HasValue || line.F.HasValue)
 				{
 					prevG1 = null;
 					prevOperation = null;
@@ -331,6 +331,90 @@ namespace GCEd
 				}
 				prevG1 = node;
 				prevOperation = operation;
+			}
+		}
+
+		public static void OptimizeOrder(GProgram program, IEnumerable<GOperation> operations)
+		{
+			var lnos = program.GetLNOForOperations(operations).ToList();
+			var extent = new List<LineNodeOperation>();
+			foreach (var lno in lnos)
+			{
+				extent.Add(lno);
+				if (lno.NextInExtent == null)
+				{
+					var blocks = GroupBlocks(extent);
+					var bestResult = Single.PositiveInfinity;
+					var bestMetrics = (int[])null!;
+					foreach (var metrics in (int[][])[[1, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0], [0, 0, 1, 1], [0, 0, 1, 10], [0, 0, 10, 1], [1, 0, 1, 0], [1, 0, 0, 1], [0, 1, 1, 0], [0, 1, 0, 1]])
+					{
+						var result = OptimizeExtent(program, blocks, metrics, true);
+						if (result > bestResult) continue;
+						bestMetrics = metrics;
+						bestResult = result;
+					}
+					OptimizeExtent(program, blocks, bestMetrics, false);
+					extent.Clear();
+				}
+			}
+
+			List<List<LineNodeOperation>> GroupBlocks(List<LineNodeOperation> lnos)
+			{
+				var blocks = new List<List<LineNodeOperation>>();
+				var currentBlock = new List<LineNodeOperation>();
+				foreach (var lno in lnos)
+				{
+					if (lno.Line.Instruction == GInstruction.G0)
+					{
+						if (currentBlock.Count(e => e.Line.Instruction != GInstruction.G0) > 0)
+						{
+							blocks.Add(currentBlock);
+							currentBlock = [];
+						}
+					}
+					currentBlock.Add(lno);
+				}
+				if (currentBlock.Count > 0) blocks.Add(currentBlock);
+				return blocks;
+			}
+
+			float OptimizeExtent(GProgram program, List<List<LineNodeOperation>> blocks, int[] metrics, bool computeOnly)
+			{
+				var totalDistance = 0f;
+				var insertionPoint = blocks.First().First().Node.Previous;
+				var position = Vector2.Zero;
+				var usedBlocks = new HashSet<List<LineNodeOperation>>();
+				while (blocks.Count > usedBlocks.Count)
+				{
+					var bestDistance = Single.PositiveInfinity;
+					var bestBlock = (List<LineNodeOperation>)null!;
+					foreach (var block in blocks)
+					{
+						if (usedBlocks.Contains(block)) continue;
+						var blockStart = block.First().Operation.AbsEnd;
+						var distanceToOrigin = Geometry.LineLength(blockStart);
+						var distanceToPosition = Geometry.LineLength(position, blockStart);
+						var summedDistance = distanceToOrigin * metrics[0] + distanceToPosition * metrics[1] + blockStart.X * metrics[2] + blockStart.Y * metrics[3];
+						if (summedDistance > bestDistance) continue;
+						bestDistance = summedDistance;
+						bestBlock = block;
+					}
+
+					totalDistance += bestDistance;
+					position = bestBlock.Last().Operation.AbsEnd;
+					usedBlocks.Add(bestBlock);
+
+					if (computeOnly) continue;
+					foreach (var lno in bestBlock)
+					{
+						program.Lines.Remove(lno.Node);
+						if (lno.Operation.Absolute) lno.Line.XY = lno.Operation.AbsEnd;
+						if (insertionPoint == null) program.Lines.AddFirst(lno.Node);
+						else program.Lines.AddAfter(insertionPoint, lno.Node);
+						insertionPoint = lno.Node;
+					}
+				}
+				return totalDistance;
 			}
 		}
 	}

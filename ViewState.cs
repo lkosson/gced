@@ -198,6 +198,7 @@ namespace GCEd
 
 		public void Optimize(IEnumerable<GOperation> operations)
 		{
+			Mutator.OptimizeOrder(program, operations);
 			Mutator.RemoveRedundantG0(program, operations);
 			Mutator.RemoveRedundantG1(program, operations);
 			RunProgram();
